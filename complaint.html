@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Complaint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <h1>File Your Complaint</h1>
+    <form id="complaintForm">
+      <label for="state">State:</label>
+      <input type="text" id="state" required>
+
+      <label for="issue">Issue Faced:</label>
+      <select id="issue" required>
+        <option value="">Select</option>
+        <option value="harassment">Harassment</option>
+        <option value="domestic-violence">Domestic Violence</option>
+        <option value="workplace-issues">Workplace Issues</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="urgency">Urgency Level:</label>
+      <select id="urgency" required>
+        <option value="">Select</option>
+        <option value="high">High (Emergency)</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <label for="place">Where did the issue occur?</label>
+      <select id="place" required>
+        <option value="">Select</option>
+        <option value="public">Public Place</option>
+        <option value="home">At Home</option>
+        <option value="work">Workplace</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="details">More Details:</label>
+      <textarea id="details" required></textarea>
+
+      <button type="submit">Submit (Anonymous)</button>
+      <button type="button" id="personalBtn">Submit with Personal Details</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="result-container">
+    <h1>Complaint Summary & Support</h1>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const state = params.get("state");
+    const issue = params.get("issue");
+    const urgency = params.get("urgency");
+    const place = params.get("place");
+    const details = params.get("details");
+
+    const complaintId = "CMP" + Math.floor(Math.random() * 100000);
+
+    // Solutions
+    let solution = "";
+    switch(issue) {
+      case "harassment":
+        solution = "Call 1091 (Women Helpline). Report to local police. Document incidents.";
+        break;
+      case "domestic-violence":
+        solution = "Call 181 immediately. Contact police at 100. Shelters and legal aid available.";
+        break;
+      case "workplace-issues":
+        solution = "Report to Internal Complaints Committee or NCW. Legal help under POSH Act.";
+        break;
+      default:
+        solution = "Reach out to national helplines and nearest police station.";
+    }
+
+    const emergencyContacts = `
+      <ul>
+        <li><b>Police:</b> 100</li>
+        <li><b>Women Helpline:</b> 1091</li>
+        <li><b>Domestic Violence Helpline:</b> 181</li>
+        <li><b>Ambulance:</b> 108</li>
+      </ul>
+    `;
+
+    document.getElementById("output").innerHTML = `
+      <h2>Complaint ID: ${complaintId}</h2>
+      <p><b>State:</b> ${state}</p>
+      <p><b>Issue:</b> ${issue}</p>
+      <p><b>Urgency Level:</b> ${urgency}</p>
+      <p><b>Place:</b> ${place}</p>
+      <p><b>Details:</b> ${details}</p>
+
+      <h2>Immediate Steps</h2>
+      <p>${solution}</p>
+
+      <h2>Emergency Contacts</h2>
+      ${emergencyContacts}
+
+      <a href="thankyou.html"><button>Finish</button></a>
+    `;
+  </script>
+</body>
+</html>
